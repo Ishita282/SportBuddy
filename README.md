@@ -72,6 +72,7 @@ All important actions (register, login, logout, add, delete) are logged in the b
 You can host this project:
 - On **Firebase Hosting**, **Vercel**, or **Netlify**,  
 - Or run it locally by simply opening `index.html`.
+Hosting URL: `https://sportbuddy-43210.web.app`
 
 ---
 
