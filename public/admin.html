@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Sports Buddy - Admin</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>Admin Panel</h1>
+
+    <div class="container">
+      <h2>Admin Login</h2>
+      <input type="text" id="adminEmail" placeholder="Admin Email" /><br />
+      <input type="password" id="adminPass" placeholder="Password" /><br />
+      <button onclick="adminLogin()">Login</button>
+    </div>
+
+    <div class="container" id="adminSection" style="display: none">
+      <h2>Manage Data</h2>
+      <h3>Sports Category</h3>
+      <input type="text" id="sportCategory" placeholder="Category Name" /><br />
+      <button onclick="addCategory()">Add/Update Category</button>
+
+      <h3>City</h3>
+      <input type="text" id="cityName" placeholder="City Name" /><br />
+      <button onclick="addCity()">Add/Update City</button>
+
+      <h3>Area</h3>
+      <input type="text" id="areaName" placeholder="Area Name" /><br />
+      <button onclick="addArea()">Add/Update Area</button>
+
+      <h3>Delete Sports</h3>
+      <input type="text" id="deleteSport" placeholder="Sport ID" /><br />
+      <button onclick="deleteSport()">Delete Sport</button>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>

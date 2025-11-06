@@ -1,0 +1,127 @@
+/* 🌸 Fairy Princess Theme for Sports Buddy */
+
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&family=Playfair+Display:wght@600&display=swap');
+
+body {
+  font-family: 'Quicksand', sans-serif;
+  text-align: center;
+  background: linear-gradient(135deg, #fbe4ff, #fff0f8, #e6d3ff);
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  color: #5c3d7a;
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+/* Title */
+h1 {
+  font-family: 'Playfair Display', serif;
+  background: linear-gradient(90deg, #ffb6e6, #d6b3ff);
+  color: #fff;
+  padding: 20px 0;
+  margin: 0;
+  font-size: 2.2em;
+  letter-spacing: 1px;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+/* Main containers */
+.container {
+  background: rgba(255, 255, 255, 0.9);
+  width: 340px;
+  margin: 25px auto;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0px 0px 15px rgba(180, 134, 255, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  backdrop-filter: blur(8px);
+}
+
+.container:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(205, 157, 255, 0.4);
+}
+
+/* Inputs */
+input {
+  margin: 10px 0;
+  padding: 10px;
+  width: 90%;
+  border-radius: 10px;
+  border: 1px solid #d8bfff;
+  outline: none;
+  transition: all 0.3s ease;
+  background: #fefaff;
+}
+
+input:focus {
+  box-shadow: 0 0 8px #e3c5ff;
+  border-color: #c99cff;
+}
+
+/* Buttons */
+button {
+  margin: 8px 5px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(90deg, #ffb6e6, #d6b3ff);
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 10px rgba(180, 134, 255, 0.4);
+}
+
+button:hover {
+  background: linear-gradient(90deg, #ff9adb, #caa7ff);
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgba(180, 134, 255, 0.6);
+}
+
+h2, h3 {
+  color: #7a4ba7;
+  text-shadow: 0 0 4px rgba(255,255,255,0.7);
+}
+
+/* Sports list */
+ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 10px;
+}
+
+ul li {
+  background: rgba(255, 255, 255, 0.7);
+  margin: 6px auto;
+  width: 90%;
+  padding: 10px;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(205, 160, 255, 0.2);
+}
+
+ul li:hover {
+  background: linear-gradient(90deg, #ffe6fa, #f1d4ff);
+  transform: scale(1.03);
+  box-shadow: 0 4px 20px rgba(205, 160, 255, 0.4);
+}
+
+/* Cute sparkle animation background */
+@keyframes sparkle {
+  0% { background-position: 0 0; }
+  100% { background-position: 1000px 1000px; }
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: radial-gradient(rgba(255,255,255,0.8) 1px, transparent 1px),
+                    radial-gradient(rgba(255,192,255,0.5) 1px, transparent 1px);
+  background-size: 80px 80px;
+  z-index: -1;
+  animation: sparkle 30s linear infinite;
+}
