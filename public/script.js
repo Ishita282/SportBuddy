@@ -73,7 +73,38 @@ function loadSports() {
   });
 }
 
+function loadSports() {
+    const user = firebase.auth().currentUser;
+    if (!user) return;
+
+    firebase.database().ref('sports/' + user.uid).on('value', snapshot => {
+        const list = document.getElementById('sportsList');
+        list.innerHTML = '';
+        snapshot.forEach(child => {
+            const item = child.val();
+            const li = document.createElement('li');
+
+            const text = document.createElement('span');
+            text.textContent = `${item.sportName} - ${item.location} - ${item.time}`;
+            li.appendChild(text);
+
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.textContent = 'Delete';
+            btn.className = 'delete-btn';
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation(); // prevent any parent click handlers
+                deleteSport(user.uid, child.key);
+            });
+
+            li.appendChild(btn);
+            list.appendChild(li);
+        });
+    });
+}
+
 function deleteSport(uid, key) {
-  firebase.database().ref('sports/' + uid + '/' + key).remove()
-    .then(() => console.log("Sport deleted"));
+    firebase.database().ref('sports/' + uid + '/' + key).remove()
+        .then(() => console.log("Sport deleted"))
+        .catch(err => console.error(err));
 }
